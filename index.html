@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#FF6B00">
+    <title>Solar Estimator Pro - Professional Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #FF6B00;
+            --dark-bg: #1a1a1a;
+            --card-bg: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --accent-yellow: #FDB913;
+            --success-green: #4CAF50;
+            --border-color: #404040;
+            --danger-red: #f44336;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #2d2d2d 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 1%;
+            padding: 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 1%;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #cc5500 100%);
+            padding: 12px 1%;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 1.2em;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            margin: 4px 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.8em;
+            opacity: 0.95;
+            margin-top: 4px;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 10px 8px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-orange);
+            border-color: var(--primary-orange);
+            color: white;
+        }
+
+        .tab-btn:active {
+            transform: scale(0.95);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-orange);
+        }
+
+        .card-icon {
+            font-size: 1.4em;
+            margin-right: 8px;
+        }
+
+        h2 {
+            font-size: 1.1em;
+            color: var(--accent-yellow);
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 1em;
+            color: var(--primary-orange);
+            margin: 10px 0 6px 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--dark-bg);
+            color: white;
+            font-size: 1em;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            border: 2px solid var(--primary-orange);
+            color: var(--primary-orange);
+        }
+
+        .btn-success {
+            background: var(--success-green);
+        }
+
+        .btn-danger {
+            background: var(--danger-red);
+        }
+
+        .btn-small {
+            width: auto;
+            padding: 6px 12px;
+            font-size: 0.85em;
+            display: inline-block;
+        }
+
+        .result-box {
+            background: rgba(76,175,80,0.1);
+            border: 1px solid var(--success-green);
+            border-radius: 6px;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        .result-box strong {
+            color: var(--success-green);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .result-line {
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(76,175,80,0.2);
+        }
+
+        .result-line:last-child {
+            border-bottom: none;
+        }
+
+        .project-item {
+            background: rgba(255,107,0,0.05);
+            border-left: 3px solid var(--primary-orange);
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .project-item:active {
+            background: rgba(255,107,0,0.15);
+        }
+
+        .project-name {
+            font-weight: 600;
+            font-size: 1em;
+            color: var(--accent-yellow);
+        }
+
+        .project-details {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .status-draft {
+            background: #757575;
+            color: white;
+        }
+
+        .status-sent {
+            background: #2196F3;
+            color: white;
+        }
+
+        .status-won {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .status-lost {
+            background: var(--danger-red);
+            color: white;
+        }
+
+        .bom-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 8px;
+            align-items: center;
+            padding: 8px;
+            background: rgba(255,107,0,0.05);
+            border-radius: 4px;
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+
+        .bom-header {
+            font-weight: 600;
+            color: var(--accent-yellow);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .delete-btn {
+            background: var(--danger-red);
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+        .total-row {
+            background: rgba(253,185,19,0.1);
+            border: 1px solid var(--accent-yellow);
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        .quote-preview {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .quote-preview h3 {
+            color: var(--primary-orange);
+        }
+
+        .quote-preview table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .quote-preview th,
+        .quote-preview td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .quote-preview th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            opacity: 0.3;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .quote-preview {
+                box-shadow: none;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☀️ Solar Estimator Pro</h1>
+            <div class="subtitle">Professional Virtual Assistant Edition</div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav no-print">
+            <button class="tab-btn active" onclick="switchTab('projects')">📁 Projects</button>
+            <button class="tab-btn" onclick="switchTab('new-quote')">➕ New Quote</button>
+            <button class="tab-btn" onclick="switchTab('bom')">📊 BOM Builder</button>
+            <button class="tab-btn" onclick="switchTab('calculators')">🧮 Calculators</button>
+            <button class="tab-btn" onclick="switchTab('guide')">📚 Guide</button>
+        </div>
+
+        <!-- PROJECTS TAB -->
+        <div id="projects-tab" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📁</div>
+                    <h2>My Projects</h2>
+                </div>
+                <div id="projects-list"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <h2>Quick Stats</h2>
+                </div>
+                <div id="stats-display"></div>
+            </div>
+        </div>
+
+        <!-- NEW QUOTE TAB -->
+        <div id="new-quote-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">➕</div>
+                    <h2>Create New Quote</h2>
+                </div>
+
+                <label>Project Name:</label>
+                <input type="text" id="projectName" placeholder="e.g., ABC Factory 100kW Solar">
+
+                <label>Client Name:</label>
+                <input type="text" id="clientName" placeholder="e.g., ABC Manufacturing Pty Ltd">
+
+                <label>Client Email:</label>
+                <input type="email" id="clientEmail" placeholder="client@company.com.au">
+
+                <label>System Size (kW):</label>
+                <input type="number" id="quoteSystemSize" placeholder="100">
+
+                <label>Cost per Watt (AUD):</label>
+                <div class="grid-2">
+                    <button class="btn-secondary btn" onclick="document.getElementById('quoteCostPerWatt').value = 0.90">Budget $0.90</button>
+                    <button class="btn-secondary btn" onclick="document.getElementById('quoteCostPerWatt').value = 1.10">Standard $1.10</button>
+                </div>
+                <input type="number" id="quoteCostPerWatt" value="1.10" step="0.05">
+
+                <label>Profit Margin (%):</label>
+                <input type="number" id="quoteMargin" value="20" placeholder="20">
+
+                <label>Installation Timeline (weeks):</label>
+                <input type="number" id="quoteTimeline" value="4" placeholder="4">
+
+                <label>Additional Notes:</label>
+                <textarea id="quoteNotes" placeholder="Special requirements, site conditions, etc."></textarea>
+
+                <label>Status:</label>
+                <select id="quoteStatus">
+                    <option value="draft">Draft</option>
+                    <option value="sent">Sent to Client</option>
+                    <option value="won">Won</option>
+                    <option value="lost">Lost</option>
+                </select>
+
+                <button class="btn btn-success" onclick="saveQuote()">💾 Save Quote</button>
+                <button class="btn btn-secondary" onclick="clearQuoteForm()">🔄 Clear Form</button>
+            </div>
+
+            <div id="quote-preview-card" class="card hidden">
+                <div class="card-header">
+                    <div class="card-icon">👁️</div>
+                    <h2>Quote Preview</h2>
+                </div>
+                <div id="quote-preview-content"></div>
+                <button class="btn" onclick="generatePDF()">📄 Download PDF</button>
+                <button class="btn btn-secondary" onclick="window.print()">🖨️ Print Quote</button>
+            </div>
+        </div>
+
+        <!-- BOM BUILDER TAB -->
+        <div id="bom-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <h2>Bill of Materials Builder</h2>
+                </div>
+
+                <label>BOM Project Name:</label>
+                <input type="text" id="bomProjectName" placeholder="e.g., ABC Factory BOM">
+
+                <h3>Add Components</h3>
+                <label>Component Name:</label>
+                <input type="text" id="bomItemName" placeholder="e.g., 400W Solar Panel">
+
+                <div class="grid-2">
+                    <div>
+                        <label>Quantity:</label>
+                        <input type="number" id="bomItemQty" placeholder="250">
+                    </div>
+                    <div>
+                        <label>Unit Price ($):</label>
+                        <input type="number" id="bomItemPrice" placeholder="200" step="0.01">
+                    </div>
+                </div>
+
+                <button class="btn" onclick="addBOMItem()">➕ Add Component</button>
+
+                <div id="bom-list" style="margin-top: 15px;"></div>
+
+                <div id="bom-total" class="total-row hidden">
+                    <div>Total Materials Cost: <span id="bomTotalAmount">$0</span></div>
+                </div>
+
+                <div style="margin-top: 10px;">
+                    <button class="btn btn-success" onclick="saveBOM()">💾 Save BOM</button>
+                    <button class="btn btn-secondary" onclick="exportBOMCSV()">📥 Export CSV</button>
+                    <button class="btn btn-danger" onclick="clearBOM()">🗑️ Clear All</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CALCULATORS TAB -->
+        <div id="calculators-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🧮</div>
+                    <h2>Quick Calculators</h2>
+                </div>
+
+                <h3>System Size Calculator</h3>
+                <label>Daily Energy Usage (kWh):</label>
+                <input type="number" id="calcDailyUsage" placeholder="400">
+
+                <label>Peak Sun Hours:</label>
+                <input type="number" id="calcSunHours" value="4.5" step="0.1">
+
+                <label>System Efficiency (%):</label>
+                <input type="number" id="calcEfficiency" value="80">
+
+                <button class="btn" onclick="calculateSystem()">Calculate</button>
+
+                <div id="calc-result" class="result-box hidden">
+                    <strong>Results:</strong>
+                    <div id="calc-result-text"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💰</div>
+                    <h2>ROI Calculator</h2>
+                </div>
+
+                <label>Total System Cost ($):</label>
+                <input type="number" id="roiCost" placeholder="110000">
+
+                <label>Annual Production (kWh):</label>
+                <input type="number" id="roiProduction" placeholder="150000">
+
+                <label>Electricity Rate ($/kWh):</label>
+                <input type="number" id="roiRate" value="0.28" step="0.01">
+
+                <button class="btn" onclick="calculateROI()">Calculate ROI</button>
+
+                <div id="roi-result" class="result-box hidden">
+                    <strong>Investment Analysis:</strong>
+                    <div id="roi-result-text"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GUIDE TAB -->
+        <div id="guide-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📚</div>
+                    <h2>Quick Reference Guide</h2>
+                </div>
+
+                <h3>Essential Formulas</h3>
+                <div style="background: rgba(255,107,0,0.05); padding: 10px; border-radius: 6px; margin: 10px 0; font-family: monospace; font-size: 0.85em;">
+                    System Size (kW) = Daily Usage ÷ Sun Hours ÷ Efficiency<br><br>
+                    Total Cost = (Size × 1000 × $/W) × (1 + Margin%)<br><br>
+                    Payback = Total Cost ÷ (Annual kWh × Rate)
+                </div>
+
+                <h3>2026 Pricing Guidelines</h3>
+                <div style="font-size: 0.9em; line-height: 1.8;">
+                    <strong style="color: var(--accent-yellow);">Equipment:</strong><br>
+                    • Panels (400W): $180-$250<br>
+                    • Inverter (100kW): $10,000-$15,000<br>
+                    • Mounting: $120-$180/kW<br><br>
+                    
+                    <strong style="color: var(--accent-yellow);">Labour Rates:</strong><br>
+                    • Installer: $65-$80/hr<br>
+                    • Electrician: $85-$110/hr<br><br>
+                    
+                    <strong style="color: var(--accent-yellow);">Margins:</strong><br>
+                    • Small (<50kW): 20-30%<br>
+                    • Medium (50-150kW): 15-25%<br>
+                    • Large (150kW+): 12-20%
+                </div>
+
+                <h3>Project Workflow</h3>
+                <div style="font-size: 0.9em; line-height: 1.8;">
+                    1. Create new quote with client details<br>
+                    2. Build BOM with component pricing<br>
+                    3. Use calculators for verification<br>
+                    4. Generate and send PDF quote<br>
+                    5. Track status in Projects tab<br>
+                    6. Update status as project progresses
+                </div>
+            </div>
+        </div>
+
+        <div class="no-print" style="text-align: center; padding: 15px; font-size: 0.8em; color: var(--text-secondary); border-top: 1px solid var(--border-color); margin-top: 15px;">
+            Solar Estimator Pro v1.0 | Professional Virtual Assistant Edition
+        </div>
+    </div>
+
+    <script>
+        // ============= DATA MANAGEMENT =============
+        
+        let projects = [];
+        let currentBOM = [];
+
+        // Load data from localStorage
+        function loadData() {
+            const savedProjects = localStorage.getItem('solarProjects');
+            if (savedProjects) {
+                projects = JSON.parse(savedProjects);
+            }
+            displayProjects();
+            displayStats();
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('solarProjects', JSON.stringify(projects));
+        }
+
+        // ============= TAB SWITCHING =============
+        
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Activate button
+            event.target.classList.add('active');
+        }
+
+        // ============= QUOTE MANAGEMENT =============
+        
+        function saveQuote() {
+            const projectName = document.getElementById('projectName').value;
+            const clientName = document.getElementById('clientName').value;
+            const systemSize = parseFloat(document.getElementById('quoteSystemSize').value);
+            const costPerWatt = parseFloat(document.getElementById('quoteCostPerWatt').value);
+            const margin = parseFloat(document.getElementById('quoteMargin').value);
+
+            if (!projectName || !clientName || !systemSize) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const baseCost = systemSize * 1000 * costPerWatt;
+            const totalCost = baseCost * (1 + margin / 100);
+            const gst = totalCost * 0.1;
+            const totalWithGST = totalCost + gst;
+
+            const quote = {
+                id: Date.now(),
+                projectName: projectName,
+                clientName: clientName,
+                clientEmail: document.getElementById('clientEmail').value,
+                systemSize: systemSize,
+                costPerWatt: costPerWatt,
+                margin: margin,
+                baseCost: baseCost,
+                totalCost: totalCost,
+                gst: gst,
+                totalWithGST: totalWithGST,
+                timeline: document.getElementById('quoteTimeline').value,
+                notes: document.getElementById('quoteNotes').value,
+                status: document.getElementById('quoteStatus').value,
+                createdDate: new Date().toLocaleDateString(),
+                bom: [...currentBOM]
+            };
+
+            projects.push(quote);
+            saveData();
+            
+            alert('✅ Quote saved successfully!');
+            showQuotePreview(quote);
+            displayProjects();
+            displayStats();
+        }
+
+        function showQuotePreview(quote) {
+            const preview = `
+                <div class="quote-preview">
+                    <h3>SOLAR INSTALLATION QUOTE</h3>
+                    <p><strong>Project:</strong> ${quote.projectName}</p>
+                    <p><strong>Client:</strong> ${quote.clientName}</p>
+                    <p><strong>Date:</strong> ${quote.createdDate}</p>
+                    
+                    <h3>System Details</h3>
+                    <table>
+                        <tr>
+                            <td>System Size:</td>
+                            <td><strong>${quote.systemSize} kW</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Estimated Annual Production:</td>
+                            <td>${(quote.systemSize * 4.5 * 365 * 0.8).toFixed(0)} kWh</td>
+                        </tr>
+                        <tr>
+                            <td>Installation Timeline:</td>
+                            <td>${quote.timeline} weeks</td>
+                        </tr>
+                    </table>
+
+                    <h3>Pricing</h3>
+                    <table>
+                        <tr>
+                            <td>Base Cost (Materials & Labour):</td>
+                            <td>$${quote.baseCost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                        </tr>
+                        <tr>
+                            <td>Subtotal (ex GST):</td>
+                            <td>$${quote.totalCost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                        </tr>
+                        <tr>
+                            <td>GST (10%):</td>
+                            <td>$${quote.gst.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TOTAL (inc GST):</strong></td>
+                            <td><strong style="color: #FF6B00; font-size: 1.2em;">$${quote.totalWithGST.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</strong></td>
+                        </tr>
+                    </table>
+
+                    ${quote.notes ? `<h3>Notes</h3><p>${quote.notes}</p>` : ''}
+                    
+                    <p style="margin-top: 20px; font-size: 0.85em; color: #666;">
+                        This quote is valid for 30 days from the date of issue.
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('quote-preview-content').innerHTML = preview;
+            document.getElementById('quote-preview-card').classList.remove('hidden');
+        }
+
+        function clearQuoteForm() {
+            document.getElementById('projectName').value = '';
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientEmail').value = '';
+            document.getElementById('quoteSystemSize').value = '';
+            document.getElementById('quoteCostPerWatt').value = '1.10';
+            document.getElementById('quoteMargin').value = '20';
+            document.getElementById('quoteTimeline').value = '4';
+            document.getElementById('quoteNotes').value = '';
+            document.getElementById('quoteStatus').value = 'draft';
+            document.getElementById('quote-preview-card').classList.add('hidden');
+        }
+
+        // ============= PROJECT DISPLAY =============
+        
+        function displayProjects() {
+            const container = document.getElementById('projects-list');
+            
+            if (projects.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📁</div>
+                        <p>No projects yet</p>
+                        <p style="font-size: 0.85em;">Create your first quote to get started!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = projects.slice().reverse().map(project => `
+                <div class="project-item">
+                    <div class="project-name">${project.projectName}</div>
+                    <div class="project-details">
+                        ${project.clientName} | ${project.systemSize}kW | $${project.totalWithGST.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+                    </div>
+                    <div class="project-details">
+                        Created: ${project.createdDate}
+                    </div>
+                    <span class="status-badge status-${project.status}">${project.status.toUpperCase()}</span>
+                    <div class="project-actions">
+                        <button class="btn-secondary btn btn-small" onclick="viewProject(${project.id})">👁️ View</button>
+                        <button class="btn btn-small" onclick="duplicateProject(${project.id})">📋 Duplicate</button>
+                        <button class="btn-danger btn btn-small" onclick="deleteProject(${project.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = html;
+        }
+
+        function displayStats() {
+            const container = document.getElementById('stats-display');
+            
+            const total = projects.length;
+            const draft = projects.filter(p => p.status === 'draft').length;
+            const sent = projects.filter(p => p.status === 'sent').length;
+            const won = projects.filter(p => p.status === 'won').length;
+            const lost = projects.filter(p => p.status === 'lost').length;
+            
+            const totalValue = projects.reduce((sum, p) => sum + p.totalWithGST, 0);
+            const wonValue = projects.filter(p => p.status === 'won').reduce((sum, p) => sum + p.totalWithGST, 0);
+
+            container.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 0.9em;">
+                    <div style="text-align: center; padding: 10px; background: rgba(255,107,0,0.1); border-radius: 6px;">
+                        <div style="font-size: 1.5em; font-weight: bold; color: var(--accent-yellow);">${total}</div>
+                        <div>Total Quotes</div>
+                    </div>
+                    <div style="text-align: center; padding: 10px; background: rgba(76,175,80,0.1); border-radius: 6px;">
+                        <div style="font-size: 1.5em; font-weight: bold; color: var(--success-green);">${won}</div>
+                        <div>Won</div>
+                    </div>
+                    <div style="text-align: center; padding: 10px; background: rgba(33,150,243,0.1); border-radius: 6px;">
+                        <div style="font-size: 1.5em; font-weight: bold; color: #2196F3;">${sent}</div>
+                        <div>Sent</div>
+                    </div>
+                    <div style="text-align: center; padding: 10px; background: rgba(117,117,117,0.1); border-radius: 6px;">
+                        <div style="font-size: 1.5em; font-weight: bold; color: #757575;">${draft}</div>
+                        <div>Draft</div>
+                    </div>
+                </div>
+                <div style="margin-top: 15px; padding: 12px; background: rgba(253,185,19,0.1); border-radius: 6px;">
+                    <strong>Total Quote Value:</strong> $${totalValue.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}<br>
+                    <strong>Won Value:</strong> $${wonValue.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+                </div>
+            `;
+        }
+
+        function viewProject(id) {
+            const project = projects.find(p => p.id === id);
+            if (project) {
+                showQuotePreview(project);
+                switchTab('new-quote');
+                document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+            }
+        }
+
+        function duplicateProject(id) {
+            const project = projects.find(p => p.id === id);
+            if (project) {
+                document.getElementById('projectName').value = project.projectName + ' (Copy)';
+                document.getElementById('clientName').value = project.clientName;
+                document.getElementById('clientEmail').value = project.clientEmail;
+                document.getElementById('quoteSystemSize').value = project.systemSize;
+                document.getElementById('quoteCostPerWatt').value = project.costPerWatt;
+                document.getElementById('quoteMargin').value = project.margin;
+                document.getElementById('quoteTimeline').value = project.timeline;
+                document.getElementById('quoteNotes').value = project.notes;
+                switchTab('new-quote');
+                document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+            }
+        }
+
+        function deleteProject(id) {
+            if (confirm('Are you sure you want to delete this project?')) {
+                projects = projects.filter(p => p.id !== id);
+                saveData();
+                displayProjects();
+                displayStats();
+            }
+        }
+
+        // ============= BOM BUILDER =============
+        
+        function addBOMItem() {
+            const name = document.getElementById('bomItemName').value;
+            const qty = parseFloat(document.getElementById('bomItemQty').value);
+            const price = parseFloat(document.getElementById('bomItemPrice').value);
+
+            if (!name || !qty || !price) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            currentBOM.push({
+                name: name,
+                qty: qty,
+                price: price,
+                total: qty * price
+            });
+
+            displayBOM();
+            
+            // Clear inputs
+            document.getElementById('bomItemName').value = '';
+            document.getElementById('bomItemQty').value = '';
+            document.getElementById('bomItemPrice').value = '';
+        }
+
+        function displayBOM() {
+            const container = document.getElementById('bom-list');
+            
+            if (currentBOM.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-secondary); padding: 20px;">No components added yet</p>';
+                document.getElementById('bom-total').classList.add('hidden');
+                return;
+            }
+
+            let html = `
+                <div class="bom-item bom-header">
+                    <div>Component</div>
+                    <div>Qty</div>
+                    <div>Price</div>
+                    <div>Action</div>
+                </div>
+            `;
+
+            currentBOM.forEach((item, index) => {
+                html += `
+                    <div class="bom-item">
+                        <div>${item.name}</div>
+                        <div>${item.qty}</div>
+                        <div>$${item.price.toFixed(2)}</div>
+                        <button class="delete-btn" onclick="removeBOMItem(${index})">✕</button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            const total = currentBOM.reduce((sum, item) => sum + item.total, 0);
+            document.getElementById('bomTotalAmount').textContent = '$' + total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('bom-total').classList.remove('hidden');
+        }
+
+        function removeBOMItem(index) {
+            currentBOM.splice(index, 1);
+            displayBOM();
+        }
+
+        function clearBOM() {
+            if (confirm('Clear all BOM items?')) {
+                currentBOM = [];
+                displayBOM();
+                document.getElementById('bomProjectName').value = '';
+            }
+        }
+
+        function saveBOM() {
+            const projectName = document.getElementById('bomProjectName').value;
+            if (!projectName || currentBOM.length === 0) {
+                alert('Please add a project name and at least one component');
+                return;
+            }
+
+            const bomData = {
+                projectName: projectName,
+                items: currentBOM,
+                total: currentBOM.reduce((sum, item) => sum + item.total, 0),
+                date: new Date().toLocaleDateString()
+            };
+
+            // Save to localStorage
+            const savedBOMs = JSON.parse(localStorage.getItem('savedBOMs') || '[]');
+            savedBOMs.push(bomData);
+            localStorage.setItem('savedBOMs', JSON.stringify(savedBOMs));
+
+            alert('✅ BOM saved successfully!');
+        }
+
+        function exportBOMCSV() {
+            if (currentBOM.length === 0) {
+                alert('No items to export');
+                return;
+            }
+
+            let csv = 'Component,Quantity,Unit Price,Total\n';
+            currentBOM.forEach(item => {
+                csv += `"${item.name}",${item.qty},${item.price},${item.total}\n`;
+            });
+
+            const total = currentBOM.reduce((sum, item) => sum + item.total, 0);
+            csv += `\nTOTAL,,,${total}`;
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'BOM_' + new Date().toISOString().split('T')[0] + '.csv';
+            a.click();
+        }
+
+        // ============= CALCULATORS =============
+        
+        function calculateSystem() {
+            const dailyUsage = parseFloat(document.getElementById('calcDailyUsage').value);
+            const sunHours = parseFloat(document.getElementById('calcSunHours').value);
+            const efficiency = parseFloat(document.getElementById('calcEfficiency').value);
+
+            if (!dailyUsage || !sunHours || !efficiency) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const systemSize = (dailyUsage / sunHours) / (efficiency / 100);
+            const panelCount = Math.ceil((systemSize * 1000) / 400);
+            const roofArea = panelCount * 1.9;
+            const annualProduction = systemSize * sunHours * 365 * (efficiency / 100);
+
+            const result = `
+                <div class="result-line"><strong>Recommended System Size:</strong> ${systemSize.toFixed(1)} kW</div>
+                <div class="result-line"><strong>Number of Panels (400W):</strong> ${panelCount} panels</div>
+                <div class="result-line"><strong>Minimum Roof Area:</strong> ${roofArea.toFixed(0)} m²</div>
+                <div class="result-line"><strong>Annual Production:</strong> ${annualProduction.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} kWh/year</div>
+            `;
+
+            document.getElementById('calc-result-text').innerHTML = result;
+            document.getElementById('calc-result').classList.remove('hidden');
+        }
+
+        function calculateROI() {
+            const totalCost = parseFloat(document.getElementById('roiCost').value);
+            const annualProduction = parseFloat(document.getElementById('roiProduction').value);
+            const rate = parseFloat(document.getElementById('roiRate').value);
+
+            if (!totalCost || !annualProduction || !rate) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const annualSavings = annualProduction * rate;
+            const payback = totalCost / annualSavings;
+            const savings25 = (annualSavings * 25) - totalCost;
+            const roi = (savings25 / totalCost) * 100;
+
+            const result = `
+                <div class="result-line"><strong>Annual Savings:</strong> $${annualSavings.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}/year</div>
+                <div class="result-line"><strong style="color: var(--accent-yellow);">Payback Period:</strong> ${payback.toFixed(1)} years</div>
+                <div class="result-line"><strong>25-Year Savings:</strong> $${savings25.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</div>
+                <div class="result-line"><strong>ROI:</strong> ${roi.toFixed(0)}% over 25 years</div>
+            `;
+
+            document.getElementById('roi-result-text').innerHTML = result;
+            document.getElementById('roi-result').classList.remove('hidden');
+        }
+
+        // ============= PDF GENERATION =============
+        
+        function generatePDF() {
+            alert('📄 PDF generation ready!\n\nIn a full implementation, this would use a library like jsPDF to generate a professional PDF quote.\n\nFor now, use the Print button to save as PDF through your browser.');
+            window.print();
+        }
+
+        // ============= INITIALIZATION =============
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            console.log('Solar Estimator Pro loaded successfully! 🚀');
+        });
+    </script>
+</body>
+</html>
